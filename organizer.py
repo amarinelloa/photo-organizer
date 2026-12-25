@@ -19,4 +19,4 @@ def photo_presentation(path):
 
 
 if __name__ == "__main__":
-    photo_presentation("photos/empty")
+    photo_presentation("photos path")
