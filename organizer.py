@@ -1,4 +1,5 @@
 from pathlib import Path
+from PIL import Image
 
 def find_photos(folder):
     files = Path(folder)
@@ -10,6 +11,20 @@ def find_photos(folder):
             photos.append(item)
     return photos
 
+
+def photo_date(path):
+    image = Image.open(path)
+    label = image.getexif()
+    drawer = label.get_ifd(34665)
+    date = drawer.get(36867,"")
+    return date
+
+def photo_camera(path):
+    image = Image.open(path)
+    label = image.getexif()
+    brand = label.get(271, "")
+    model = label.get(272, "")
+    return brand, model
 
 def photo_presentation(path):
     photos = find_photos(path)
