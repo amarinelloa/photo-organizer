@@ -32,8 +32,15 @@ def photo_presentation(path):
     for photo in photos:
         print(photo.name)
         try:
+            date = photo_date(photo)
             brand, model = photo_camera(photo)
-            print(f"Date: {photo_date(photo)}")
+            if date == "":
+                date = "unknown"
+            if brand == "":
+                brand = "unknown"
+
+
+            print(f"Date: {date}")
             print(f"Used: {brand} {model}\n")
 
         except UnidentifiedImageError:
