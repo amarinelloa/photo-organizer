@@ -1,5 +1,5 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 def find_photos(folder):
     files = Path(folder)
@@ -31,6 +31,14 @@ def photo_presentation(path):
     print(f"## Found {len(photos)} photos ##")
     for photo in photos:
         print(photo.name)
+        try:
+            brand, model = photo_camera(photo)
+            print(f"Date: {photo_date(photo)}")
+            print(f"Used: {brand} {model}\n")
+
+        except UnidentifiedImageError:
+            print(f"Cannot identify image file: {photo}\n")
+
 
 
 if __name__ == "__main__":
