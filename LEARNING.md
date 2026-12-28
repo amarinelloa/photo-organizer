@@ -13,3 +13,10 @@
 - Stopped: pull request #3 is merged. requirements.txt lists Pillow.
 - Hard: an empty except hides my own typos. A broken file is not the same as a photo with no EXIF data.
 - Next: Day 3, a Photo class that opens each photo only one time, and more about errors (raise).
+
+## Week 3 - Day 3 (28 Dec): a Photo class and raise
+- Learned: __init__ runs once for each object, so the class opens each photo only one time. raise sounds the alarm, except hears it.
+- Built: class Photo with date() and camera(). find_photos raises FileNotFoundError when the folder is missing, and the main program shows one clear message.
+- Stopped: pull request #5 is merged.
+- Hard: a Path is only the address, it does not open the file. The check must come before the loop, not inside it.
+- Next: Day 4, copy the photos into folders by date, and never overwrite a file.
