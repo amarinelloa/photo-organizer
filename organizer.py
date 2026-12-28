@@ -11,29 +11,32 @@ def find_photos(folder):
             photos.append(item)
     return photos
 
+class Photo:
+    def __init__(self, path):
+        self.path = path
+        self.exif = Image.open(self.path).getexif()
 
-def photo_date(path):
-    image = Image.open(path)
-    label = image.getexif()
-    drawer = label.get_ifd(34665)
-    date = drawer.get(36867,"")
-    return date
+    
+    def date(self):
+        drawer = self.exif.get_ifd(34665)
+        date = drawer.get(36867,"")
+        return date
 
-def photo_camera(path):
-    image = Image.open(path)
-    label = image.getexif()
-    brand = label.get(271, "")
-    model = label.get(272, "")
-    return brand, model
+
+    def camera(self):
+        brand = self.exif.get(271, "")
+        model = self.exif.get(272, "")
+        return brand, model
 
 def photo_presentation(path):
     photos = find_photos(path)
     print(f"## Found {len(photos)} photos ##")
-    for photo in photos:
-        print(photo.name)
+    for photo_path in photos:
+        print(photo_path.name)
         try:
-            date = photo_date(photo)
-            brand, model = photo_camera(photo)
+            photo = Photo(photo_path)
+            date = photo.date()
+            brand, model = photo.camera()
             if date == "":
                 date = "unknown"
             if brand == "":
@@ -44,9 +47,10 @@ def photo_presentation(path):
             print(f"Used: {brand} {model}\n")
 
         except UnidentifiedImageError:
-            print(f"Cannot identify image file: {photo}\n")
+            print(f"Cannot identify image file: {photo_path}\n")
 
 
 
 if __name__ == "__main__":
     photo_presentation("photos")
+
