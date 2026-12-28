@@ -4,6 +4,8 @@ from PIL import Image, UnidentifiedImageError
 def find_photos(folder):
     files = Path(folder)
     photos = []
+    if not files.exists():
+        raise FileNotFoundError(f"No such file or directory: {folder}")
 
     for item in files.iterdir():
         sufx = item.suffix.lower()
@@ -52,5 +54,8 @@ def photo_presentation(path):
 
 
 if __name__ == "__main__":
-    photo_presentation("photos")
+    try:
+        photo_presentation("photos")
+    except FileNotFoundError as error:
+        print(f"Problem: {error}")
 
