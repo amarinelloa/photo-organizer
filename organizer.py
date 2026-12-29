@@ -30,6 +30,14 @@ class Photo:
         model = self.exif.get(272, "")
         return brand, model
 
+    def folder_name(self):
+        try:
+            day, _ = self.date().split(" ")
+            return day.replace(":", "-")
+
+        except ValueError:
+            return "unknown"
+
 def photo_presentation(path):
     photos = find_photos(path)
     print(f"## Found {len(photos)} photos ##")
@@ -46,16 +54,27 @@ def photo_presentation(path):
 
 
             print(f"Date: {date}")
-            print(f"Used: {brand} {model}\n")
+            print(f"Used: {brand} {model}")
 
         except UnidentifiedImageError:
             print(f"Cannot identify image file: {photo_path}\n")
 
+def organize_photos(path):
+    photos = find_photos(path)
+    for photo_path in photos:
+        try:
+            photo = Photo(photo_path)
+            sorted_path = Path("sorted_photos") / photo.folder_name() /photo.path.name
+            print(f"Would copy: {photo_path} -> {sorted_path}")
+        except UnidentifiedImageError:
+            sorted_path = Path("sorted_photos") / "unknown" /photo_path.name
+            print(f"Would copy: {photo_path} -> {sorted_path}")
 
 
 if __name__ == "__main__":
     try:
         photo_presentation("photos")
+        organize_photos("photos")
     except FileNotFoundError as error:
         print(f"Problem: {error}")
 

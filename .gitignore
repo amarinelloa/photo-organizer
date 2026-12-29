@@ -3,3 +3,4 @@ __pycache__
 .venv
 .DS_Store
 scratch.py
+/sorted_photos
